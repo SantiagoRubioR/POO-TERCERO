@@ -24,3 +24,50 @@ class VistaHotel:
         cantidad = int(input("Cantidad de habitaciones: "))
         noches = int(input("Número de noches (1 a 15): "))
         return codigo, cantidad, noches
+    
+    def pedir_busqueda(self):
+        return input("Ingrese el nombre a buscar: ")
+
+    def pedir_numero_reserva(self):
+        return int(input("Número de reserva a anular: "))
+
+    def mostrar_habitaciones(self, lista_habitaciones):
+        if not lista_habitaciones:
+            print("\nNo hay tipos de habitación para mostrar.")
+            return
+        print(f"\n{'Código':<6} | {'Tipo':<16} | {'Precio/Noche':<10} | Disponibles")
+        print("-" * 52)
+        for h in lista_habitaciones:
+            print(h)
+
+    def mostrar_reservas(self, lista_reservas):
+        if not lista_reservas:
+            print("\nNo hay reservas registradas.")
+            return
+        print(
+            f"\n{'N.º':<4} | {'Código':<6} | {'Habs':<5} | {'Noches':<6} | "
+            f"{'Total':<9} | {'Fecha':<16} | Estado"
+        )
+        print("-" * 74)
+        for r in lista_reservas:
+            print(r)
+
+    def mostrar_reporte(self, datos):
+        print("\n=== REPORTE GENERAL DEL HOTEL ===")
+        print(f"Tipos registrados:       {datos['tipos_registrados']}")
+        print(f"Habitaciones libres:     {datos['habitaciones_libres']}")
+        print(f"Reservas activas:        {datos['reservas_activas']}")
+        print(f"Reservas anuladas:       {datos['reservas_anuladas']}")
+        print(f"Ingresos totales:        ${datos['ingresos']:,.2f}")
+        sin_disp = (
+            ", ".join(datos["sin_disponibilidad"])
+            if datos["sin_disponibilidad"]
+            else "Ninguno"
+        )
+        print(f"Tipos sin disponibilidad: {sin_disp}")
+
+    def mostrar_mensaje(self, mensaje):
+        print(mensaje)
+
+    def mostrar_error(self, error):
+        print(f"Error: {error}")
